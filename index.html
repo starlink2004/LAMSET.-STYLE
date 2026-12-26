@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لمسة ستايل | LAMSET STYLE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg-dark: #180405;
+      --burgundy: #3d0c0e;
+      --burgundy-mid: #4d1013;
+      --glass: rgba(48, 10, 13, 0.72);
+      --gold: #c67c00;
+      --gold-bright: #f5b335;
+      --gold-soft: #fde6b0;
+      --border: rgba(245, 179, 53, 0.32);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 50% 16%, rgba(198, 124, 0, 0.25), transparent 46%),
+        radial-gradient(circle at 50% 58%, var(--burgundy-mid), var(--bg-dark) 82%);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      padding: 34px 16px 46px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* دوائر ذهبية متوهجة 60fps */
+    .glow-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .glow-ring {
+      position: absolute;
+      left: 50%;
+      top: 19%;
+      width: 150px;
+      height: 150px;
+      margin-left: -75px;
+      margin-top: -75px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(245, 179, 53, 0.28);
+      box-shadow: 0 0 26px rgba(198, 124, 0, 0.2), inset 0 0 18px rgba(245, 179, 53, 0.1);
+      will-change: transform, opacity;
+    }
+
+    /* المحتوى مباشرة على الخلفية بدون إطار خارجي */
+    .shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* الشعار الدائري المدمج (يعمل 100% في كل مكان) */
+    .avatar-outer {
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold-bright), var(--gold));
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 36px rgba(245, 179, 53, 0.38);
+      will-change: transform;
+    }
+
+    .avatar-crop {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--burgundy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #240507;
+    }
+
+    .avatar-crop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 0 20px rgba(245, 179, 53, 0.35);
+    }
+
+    .handle {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      direction: ltr;
+      letter-spacing: 3px;
+    }
+
+    .bio-box {
+      width: 100%;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 15px 16px;
+      font-size: 0.87rem;
+      line-height: 1.9;
+      color: #fef3c7;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .bio-title {
+      color: var(--gold-bright);
+      font-weight: 900;
+      font-size: 0.94rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .divider {
+      width: 55%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      opacity: 0.55;
+    }
+
+    .links-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-link {
+      width: 100%;
+      text-decoration: none;
+      padding: 14px 16px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .phone-pill {
+      direction: ltr;
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-wa { background: linear-gradient(90deg, #16a34a, #22c55e, #4ade80); color: #051b0d; }
+    .btn-ig { background: linear-gradient(90deg, #833ab4, #fd1d1d, #fcb045); color: #ffffff; }
+    .btn-tt { background: linear-gradient(90deg, #210708, #460e11); color: var(--gold-soft); border-color: var(--border); }
+    .btn-tg { background: linear-gradient(90deg, #0284c7, #229ed9, #38bdf8); color: #ffffff; }
+    .btn-map { background: linear-gradient(90deg, #a16207, #c67c00, #f5b335); color: #1f0a00; border-color: rgba(253, 230, 176, 0.65); }
+
+    .footer-area {
+      width: 100%;
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(245, 179, 53, 0.24);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rights-bar {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #f3e8e8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rights-wa {
+      text-decoration: none;
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      color: #86efac;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      direction: ltr;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-stage" id="glowStage"></div>
+
+  <main class="shell">
+    <!-- شعار LAMSET STYLE مدمج مباشرة (Inline SVG) يظهر 100% فوراً -->
+    <div class="avatar-outer" id="avatarOuter">
+      <div class="avatar-crop">
+        <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" aria-label="LAMSET STYLE">
+          <defs>
+            <radialGradient id="bgLogo" cx="50%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="#521215" />
+              <stop offset="100%" stop-color="#2c0709" />
+            </radialGradient>
+            <linearGradient id="goldLogo" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f5b335" />
+              <stop offset="100%" stop-color="#c67c00" />
+            </linearGradient>
+          </defs>
+          <rect width="360" height="360" fill="url(#bgLogo)" />
+          <!-- حرف S الذهبي -->
+          <text x="166" y="218" fill="url(#goldLogo)" font-family="Georgia, 'Times New Roman', serif" font-size="168" font-weight="900" text-anchor="middle">S</text>
+          <!-- حرف L الأبيض المتداخل -->
+          <text x="190" y="232" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="180" font-weight="700" text-anchor="middle">L</text>
+          <!-- اسم المتجر -->
+          <text x="180" y="282" fill="#fde6b0" font-family="sans-serif" font-size="21" font-weight="600" letter-spacing="5" text-anchor="middle">LAMSET STYLE</text>
+        </svg>
+      </div>
+    </div>
+
+    <header class="brand-header">
+      <h1>لمسة ستايل</h1>
+      <div class="handle">LAMSET STYLE</div>
+    </header>
+
+    <div class="bio-box">
+      <span class="bio-title">✨ ألبسة رجالية عصرية | Ugarit Shop ✨</span>
+      👔 أحدث الموديلات وأجمل التصاميم<br />
+      💎 جودة مميزة وأسعار منافسة<br />
+      📦 بيع بالجملة والتجزئة • مفتوح على مدار اليوم<br />
+      🤝 ثقتكم وسعادتكم غايتنا
+    </div>
+
+    <div class="divider"></div>
+
+    <nav class="links-list">
+      <a class="btn-link btn-wa" href="https://wa.me/905515082934" target="_blank" rel="noopener">
+        <span class="btn-left">
+          <i class="fa-brands fa-whatsapp fa-lg"></i>
+          <span>واتساب مباشر</span>
+        </span>
+        <span class="phone-pill">+90 551 508 29 34</span>
+      </a>
+
+      <a class="btn-link btn-ig" href="https://www.instagram.com/lmsstylstyle?gwpx=MXFpbWhuajBtMmlqZQ==" target="_blank" rel="noopener">
+        <span class="btn-left">
+          <i class="fa-brands fa-instagram fa-lg"></i>
+          <span>حساب إنستغرام الرسمي</span>
+        </span>
+        <i class="fa-solid fa-chevron-left"></i>
+      </a>
+
+      <a class="btn-link btn-tt" href="https://www.tiktok.com/@lamset.style98?_r=1&_t=ZS-9CW9h0cULSr" target="_blank" rel="noopener">
+        <span class="btn-left">
+          <i class="fa-brands fa-tiktok fa-lg"></i>
+          <span>تيك توك (@lamset.style98)</span>
+        </span>
+        <i class="fa-solid fa-chevron-left"></i>
+      </a>
+
+      <a class="btn-link btn-tg" href="https://t.me/ferasao" target="_blank" rel="noopener">
+        <span class="btn-left">
+          <i class="fa-brands fa-telegram fa-lg"></i>
+          <span>قناة التليغرام للموديلات (@ferasao)</span>
+        </span>
+        <i class="fa-solid fa-chevron-left"></i>
+      </a>
+
+      <a class="btn-link btn-map" href="https://maps.app.goo.gl/pnvLZahgPN5X2R7h6?g_st=ac" target="_blank" rel="noopener">
+        <span class="btn-left">
+          <i class="fa-solid fa-location-dot fa-lg"></i>
+          <span>موقعنا على الخريطة (Google Maps)</span>
+        </span>
+        <i class="fa-solid fa-arrow-up-left-from-square"></i>
+      </a>
+    </nav>
+
+    <footer class="footer-area">
+      <div class="rights-bar">
+        <span>جميع الحقوق محفوظة لـ اسهل لك. تواصل</span>
+        <a class="rights-wa" href="https://wa.me/963980630704" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp"></i> +963 980 630 704
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const stage = document.getElementById('glowStage');
+    const avatarOuter = document.getElementById('avatarOuter');
+
+    const rings = [];
+    for (let i = 0; i < 4; i++) {
+      const r = document.createElement('div');
+      r.className = 'glow-ring';
+      stage.appendChild(r);
+      rings.push({ el: r, phase: i / 4 });
+    }
+
+    let last = performance.now();
+    let elapsed = 0;
+
+    function tick(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      elapsed += dt;
+
+      for (let i = 0; i < rings.length; i++) {
+        const rg = rings[i];
+        rg.phase = (rg.phase + dt * 0.2) % 1;
+        const p = rg.phase;
+        const scale = 0.7 + p * 4.8;
+        const op = Math.sin(p * Math.PI) * 0.52;
+        rg.el.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(3)})`;
+        rg.el.style.opacity = op.toFixed(3);
+      }
+
+      const bob = Math.sin(elapsed * 2.2) * 3.5;
+      avatarOuter.style.transform = `translate3d(0, ${bob.toFixed(2)}px, 0)`;
+
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
